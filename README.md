@@ -15,7 +15,7 @@ A cinematic, narrative-driven, browser-native 3D first-person action thriller.
 
 **No installation to play. No engine download. Just your browser.**
 
-**Created by the EIDOLON team**
+**Created by Team MONOLIMO**
 
 <table align="center">
   <tr>
