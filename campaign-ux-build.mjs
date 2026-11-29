@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {unlockedLevel,clearCampaign,installCampaignFlow} from './src/campaign-flow.js';
 import assert from 'node:assert/strict';
-const guard=n=>'<script>('+unlockedLevel.toString()+');'+unlockedLevel.toString()+';'+clearCampaign.toString()+';('+installCampaignFlow.toString()+')('+n+');</script>';
+const guard=n=>'<script>'+unlockedLevel.toString()+';'+clearCampaign.toString()+';('+installCampaignFlow.toString()+')('+n+');</script>';
 const css='<style id="campaign-minimal-ui">'+
 '#menu[data-later="true"] #continue{display:none!important}#menu [data-nav="loadCheckpoint"],#menu [data-nav="campaignProgress"],#menu [data-nav="equipment"],#menu [data-nav="exitPanel"],#menu .home-tabs [data-nav],#menu .home-footer,#menu .feature-number,#menu .feature-label,#menu .feature-footer{display:none!important}'+
 '#hud #controls,#hud #missionBrief,#hud #mapLegend,#hud #slots,#hud #step,#hud .top>small,#hud #actName,#hud #hint,#missionScore,#prologueScore,#worldClock{display:none!important}'+
@@ -18,7 +18,7 @@ h=put(h,'<button id="new">New Game / Prologue</button>','<button id="campaignRes
 h=h.replace(/<section id="credits"[\s\S]*?<\/section>/,'<section id="credits" class="panel" hidden><div class="tag">OPERATION / EIDOLON</div><h2>CREDITS</h2><div class="credit-role">DEVELOPED &amp; WRITTEN BY</div><div class="credit-names"><span>Prajwal C Pradhan</span><span>Nmagay D Wangchuk</span><span>MM Jagannath</span></div><p>Story · Game design · Development · Creative direction</p><p class="credit-legal">© 2026 EIDOLON creators. All rights reserved in original contributions.<br><a href="/third-party-notices.txt" target="_blank" rel="noopener">Third-party notices</a></p><button id="creditsClose">BACK</button></section>');
 h=h.replace('TACTICAL MAP · M EXPAND','M · MAP').replace(/<title>[^<]*<\/title>/,'<title>OPERATION: EIDOLON</title>').replace(/V1\.5(?=<\/b>)/g,'V1.6.1');
 h=put(h,'</head>',guard(0)+css+'</head>');await writeFile('index.html',h);
-let s=await readFile('src/main.js','utf8');s=put(s,'function begin(d=diff){','function begin(d=diff){lastSave=null;');await writeFile('src/main.js',s);
+let s=await readFile('src/main.js','utf8');s=put(s,'function begin(d=diff){','function begin(d=diff){lastSave=null;');s=s.replace(/\.filter\((\w+)=>!\1\.hidden\)/g,(_m,v)=>'.filter('+v+'=>!'+v+'.hidden&&getComputedStyle('+v+').display!==\"none\")');await writeFile('src/main.js',s);
 for(let n=1;n<=3;n++){
   let p='chapter'+n+'.html',h=await readFile(p,'utf8');
   h=put(h,'</head>',guard(n)+css+'</head>');

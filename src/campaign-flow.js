@@ -23,13 +23,18 @@ export function installCampaignFlow(level){
     return;
   }
   window.eidolonCampaign={reset:()=>clearCampaign(store),allowed};
-  if(level!==0)return;
+  if(level!==0){
+    document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('continue'),s=document.getElementById('start');const update=()=>{s.hidden=!c.hidden};new MutationObserver(update).observe(c,{attributes:true,attributeFilter:['hidden']});update();},{once:true});return;
+  }
   document.addEventListener('DOMContentLoaded',()=>{
     const by=id=>document.getElementById(id);
-    const menu=by('menu'), resume=by('campaignResume'), next=by('campaignNext');
+    const menu=by('menu'), resume=by('campaignResume'), next=by('campaignNext'), legacy=by('continue');
+    for(const b of menu.querySelectorAll('[data-nav]'))b.hidden=true;
+    by('replay').hidden=true;
     const refresh=()=>{
       const l=allowed();menu.dataset.later=l>0?'true':'false';
       resume.hidden=l===0;
+      if(l>0&&!legacy.hidden)legacy.hidden=true;
       next.hidden=!(l>=1&&by('resultTag').textContent.includes('COMPLETE'));
     };
     resume.addEventListener('click',()=>{const l=allowed();if(l>0)location.href='/chapter'+l+'.html';});
@@ -42,6 +47,7 @@ export function installCampaignFlow(level){
       refresh();
     },true);
     new MutationObserver(refresh).observe(menu,{attributes:true,attributeFilter:['hidden']});
+    new MutationObserver(refresh).observe(legacy,{attributes:true,attributeFilter:['hidden']});
     new MutationObserver(refresh).observe(by('resultTag'),{childList:true,subtree:true,characterData:true});
     window.addEventListener('pageshow',refresh);
     window.addEventListener('storage',refresh);
