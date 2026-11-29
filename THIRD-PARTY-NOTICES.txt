@@ -14,3 +14,5 @@ ElevenLabs — generated dialogue and vocal reactions, subject to applicable ser
 Other recorded media and build-time assets retain their respective source terms. No ownership of third-party material is asserted.
 
 Chapter I and finale score reuse: Goliath and Within Our Nature by Scott Buckley (CC BY 4.0); see https://www.scottbuckley.com.au/library/. Finale dialogue uses browser speech synthesis when available.
+
+Chapter IV v2.1: Eight original scripted dialogue recordings generated through ElevenLabs; existing recorded weapon sample bank is reused. Generated voices are newly cast for this update. See the applicable service terms.
