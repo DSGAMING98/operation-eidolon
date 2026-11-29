@@ -15,7 +15,19 @@ A cinematic, narrative-driven, browser-native 3D first-person action thriller.
 
 **No installation to play. No engine download. Just your browser.**
 
-**Created by Prajwal C Pradhan · Nmagay D Wangchuk · MM Jagannath**
+**Created by the EIDOLON team**
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%"><a href="https://github.com/DSGAMING98"><img src="https://github.com/DSGAMING98.png?size=120" width="80" alt="Prajwal C Pradhan"/></a><br/><b>Prajwal C Pradhan</b><br/><sub><a href="https://github.com/DSGAMING98">@DSGAMING98</a></sub></td>
+    <td align="center" width="33%"><b>Namgay D Wangchuk</b><br/><sub>Project team</sub></td>
+    <td align="center" width="33%"><b>MM Jagannath</b><br/><sub>Project team</sub></td>
+  </tr>
+</table>
+
+[![Repository ID](https://img.shields.io/badge/REPOSITORY_ID-1476219414-252d37?style=flat-square&logo=github)](https://github.com/DSGAMING98/operation-eidolon)
+
+<sub>Story · Game Design · Development · Creative Direction</sub>
 
 </div>
 
@@ -174,17 +186,22 @@ operation-eidolon/
 
 ## 09 / CREDITS & COPYRIGHT
 
-**Developers, contributors and story creators**
+The EIDOLON project team: **Prajwal C Pradhan · Namgay D Wangchuk · MM Jagannath**.
 
-- Prajwal C Pradhan
-- Nmagay D Wangchuk
-- MM Jagannath
+Original story, screenplay, narrative, characters, game design, development and creative direction are credited to the project team. GitHub's [contribution history](https://github.com/DSGAMING98/operation-eidolon/graphs/contributors) records individual repository contributions.
 
-Original story, screenplay, narrative, characters, game design, development and creative direction are credited to the EIDOLON creators.
-
-© 2026 Prajwal C Pradhan, Nmagay D Wangchuk and MM Jagannath. **All rights reserved in original contributions.** See [rights notice](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt). Third-party software and media retain their respective licenses.
+**© 2026 EIDOLON creators. All rights reserved in original contributions.** See [rights notice](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt). Third-party software and media retain their respective licenses.
 
 Built with Three.js, Vite, AI-assisted development and third-party media. This project incorporates an earlier prototype; event-period engineering changes and prior work should be identified according to the event's submission rules.
+
+### Repository details
+
+| Field | Value |
+| :-- | :-- |
+| Repository | [DSGAMING98/operation-eidolon](https://github.com/DSGAMING98/operation-eidolon) |
+| Repository ID | `1476219414` |
+| Default branch | `main` |
+| Live game | [operationeidolon.vercel.app](https://operationeidolon.vercel.app/) |
 
 ---
 
