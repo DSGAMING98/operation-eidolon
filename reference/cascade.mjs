@@ -8,3 +8,5 @@ export function fromCheckpoint(s,act){if(s&&typeof s.powered==='boolean'&&Array.
 export function escortPoints(s,points){return s.dispatch?points:points.slice(0,Math.max(2,points.length-3))}
 export function defenseObjective(s,base){return s.powered&&s.manual?{...base,kind:'interact',wave:undefined,extra:undefined,task:'Stabilize the isolated generator',hint:'Hold E for eight seconds at the local panel. No alarm was transmitted.'}:base}
 export function wardObjective(s,base){return s.powered&&s.manual&&!s.wardUnlocked?{...base,p:[80,-395],task:'Manually override the ward lock',hint:'Security is offline. Hold E at the door for six seconds.'}:base}
+
+export function medicalSupport(s){return s.dispatch?{hp:100,pace:3.8,reserve:210,bandages:4}:{hp:65,pace:2.65,reserve:120,bandages:2}}
