@@ -15,9 +15,12 @@ A cinematic, narrative-driven, browser-native 3D first-person action thriller.
 
 **No installation to play. No engine download. Just your browser.**
 
-**Conributors and Decolopers Appreciation**
+**Conributors and Devolopers Appreciation:**
+
 . Prajwal C Pradhan
+
 . Namgay D Wangchuk
+
 . MM Jagannath
 
 </div>
