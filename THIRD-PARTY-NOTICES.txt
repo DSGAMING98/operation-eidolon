@@ -1,0 +1,14 @@
+OPERATION: EIDOLON — THIRD-PARTY NOTICES
+
+Three.js r174 — MIT license, copyright Three.js authors. License: https://github.com/mrdoob/three.js/blob/r174/LICENSE
+Vite 6.4.6 — MIT license, copyright Vite contributors. License: https://github.com/vitejs/vite/blob/v6.4.6/LICENSE
+The original dependency licenses remain applicable; dependency distributions contain their respective notices.
+
+Combat music: "Simulacra" by Scott Buckley — released under CC BY 4.0.
+https://www.scottbuckley.com.au/library/simulacra/
+https://creativecommons.org/licenses/by/4.0/
+Adapted through in-game volume, looping and timing.
+
+Poly Haven asphalt and concrete materials — CC0; https://polyhaven.com/license
+ElevenLabs — generated dialogue and vocal reactions, subject to applicable service terms.
+Other recorded media and build-time assets retain their respective source terms. No ownership of third-party material is asserted.

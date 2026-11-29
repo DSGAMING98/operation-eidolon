@@ -9,7 +9,7 @@
 A cinematic, narrative-driven, browser-native 3D first-person action thriller.
 
 [![Play now](https://img.shields.io/badge/PLAY_NOW-ENTER_VESPER_CITY-bb9a60?style=for-the-badge)](https://operationeidolon.vercel.app/)
-[![Release](https://img.shields.io/badge/RELEASE-v1.6.0-252d37?style=for-the-badge)](https://operationeidolon.vercel.app/)
+[![Release](https://img.shields.io/badge/RELEASE-v1.6.1-252d37?style=for-the-badge)](https://operationeidolon.vercel.app/)
 [![Three.js](https://img.shields.io/badge/THREE.JS-r174-111827?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/VITE-6.4.6-252d37?style=for-the-badge&logo=vite)](https://vite.dev/)
 
@@ -146,7 +146,7 @@ Check the in-game controls menu for chapter-specific actions and bindings.
 
 ## 07 / ENGINEERING AND VERIFICATION
 
-The v1.6 production build completed successfully, including all 16 configured regression test scripts. The checks cover checkpoint schemas, mission predicates, navigation, collision, vehicle movement, weapon handling, boss phases, the Domino consequence state and other gameplay rules.
+The v1.6 production build completed successfully, including all 17 configured regression test scripts. The checks cover checkpoint schemas, mission predicates, navigation, collision, vehicle movement, weapon handling, boss phases, the Domino consequence state and other gameplay rules.
 
 ```bash
 # Run after the preparation step
@@ -178,11 +178,19 @@ operation-eidolon/
 └── vite.config.js              # Build configuration
 ```
 
-## 09 / CREDITS & PROVENANCE
+## 09 / CREDITS & COPYRIGHT
 
-Developed by the EIDOLON project team. Repository maintained by [DSGAMING98](https://github.com/DSGAMING98).
+**Developers, contributors and story creators**
 
-Built with Three.js, Vite, AI-assisted development and third-party media. This project incorporates an earlier prototype; event-period engineering changes and prior work should be identified according to the event's submission rules. Third-party assets remain subject to their respective rights and terms. No blanket license for third-party media is implied.
+- Prajwal C Pradhan
+- Nmagay D Wangchuk
+- MM Jagannath
+
+Original story, screenplay, narrative, characters, game design, development and creative direction are credited to the EIDOLON creators.
+
+© 2026 Prajwal C Pradhan, Nmagay D Wangchuk and MM Jagannath. **All rights reserved in original contributions.** See [rights notice](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.txt). Third-party software and media retain their respective licenses.
+
+Built with Three.js, Vite, AI-assisted development and third-party media. This project incorporates an earlier prototype; event-period engineering changes and prior work should be identified according to the event's submission rules.
 
 ---
 

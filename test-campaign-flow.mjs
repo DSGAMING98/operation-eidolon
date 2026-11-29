@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {unlockedLevel,clearCampaign} from './src/campaign-flow.js';
+const data=new Map(),store={get length(){return data.size},key:i=>[...data.keys()][i],getItem:k=>data.get(k)??null,removeItem:k=>data.delete(k)};
+assert.equal(unlockedLevel(store),0);
+data.set('eidolon.chapter2.complete','true');assert.equal(unlockedLevel(store),0);
+data.set('eidolon.prologue','complete');assert.equal(unlockedLevel(store),1);
+data.set('eidolon.chapter1.complete','true');assert.equal(unlockedLevel(store),3);
+data.delete('eidolon.chapter2.complete');assert.equal(unlockedLevel(store),2);
+data.set('eidolon.chapter2.v1','{}');data.set('eidolon.chapter3.handoff','{}');data.set('eidolon.prologue.v8final','{}');data.set('eidolon.settings.v3','{}');data.set('eidolon.input.v1','{}');
+assert(clearCampaign(store));assert.equal(unlockedLevel(store),0);assert.deepEqual([...data.keys()],['eidolon.settings.v3','eidolon.input.v1']);
+assert.equal(unlockedLevel({getItem(){throw Error('blocked')}}),0);
+console.log('PASS campaign progression: prerequisite chain, out-of-order rejection, new-game reset, preference retention and blocked storage');
