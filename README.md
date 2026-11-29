@@ -29,12 +29,13 @@ EIDOLON combines tactical gunplay, cinematic storytelling, environmental explora
 
 ## 02 / ENTER THE CAMPAIGN
 
-| Operation | Experience | Launch |
-| :-- | :-- | :-- |
-| **PROLOGUE** | Insertion, Sector 7, tactical combat and the first transmission | [Deploy](https://operationeidolon.vercel.app/) |
-| **CHAPTER I** | Urban evacuation, hospital power crisis, rescue and extraction | [Deploy](https://operationeidolon.vercel.app/chapter1.html) |
-| **CHAPTER II** | The occupied district, civilian encounters and the expanding conspiracy | [Deploy](https://operationeidolon.vercel.app/chapter2.html) |
-| **CHAPTER III** | Research facilities, escalating boss encounters and the truth behind EIDOLON | [Deploy](https://operationeidolon.vercel.app/chapter3.html) |
+<div align="center">
+
+[**PLAY OPERATION: EIDOLON**](https://operationeidolon.vercel.app/)
+
+Launch the game directly in a WebGL-capable desktop browser. Choose your difficulty, enter the campaign and follow the in-game mission briefings.
+
+</div>
 
 ## 03 / THE EXPERIENCE
 
@@ -152,7 +153,7 @@ npm test
 | [Verification](docs/verification.md) | Test evidence and scope |
 | [Reference implementation](reference/README.md) | Isolated engineering examples |
 
-The release is deployed and its four playable entry pages have been verified to return HTTP 200. Automated rule checks are not a substitute for an uninterrupted interactive playthrough.
+The live release is deployed at the official game website and its entry point has been verified to return HTTP 200. Automated rule checks are not a substitute for an uninterrupted interactive playthrough.
 
 ## 08 / SOURCE MAP
 
