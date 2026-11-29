@@ -20,8 +20,8 @@ A cinematic, narrative-driven, browser-native 3D first-person action thriller.
 <table align="center">
   <tr>
     <td align="center" width="33%"><a href="https://github.com/DSGAMING98"><img src="https://github.com/DSGAMING98.png?size=120" width="80" alt="Prajwal C Pradhan"/></a><br/><b>Prajwal C Pradhan</b><br/><sub><a href="https://github.com/DSGAMING98">@DSGAMING98</a></sub></td>
-    <td align="center" width="33%"><b>Namgay D Wangchuk</b><br/><sub>Project team</sub></td>
-    <td align="center" width="33%"><b>MM Jagannath</b><br/><sub>Project team</sub></td>
+    <td align="center" width="33%"><a href="https://github.com/namgaydw-tech"><img src="https://github.com/namgaydw-tech.png?size=120" width="80" alt="Namgay D Wangchuk"/></a><br/><b>Namgay D Wangchuk</b><br/><sub><a href="https://github.com/namgaydw-tech">@namgaydw-tech</a></sub></td>
+    <td align="center" width="33%"><a href="https://github.com/jagannath1473-ops"><img src="https://github.com/jagannath1473-ops.png?size=120" width="80" alt="MM Jagannath"/></a><br/><b>MM Jagannath</b><br/><sub><a href="https://github.com/jagannath1473-ops">@jagannath1473-ops</a></sub></td>
   </tr>
 </table>
 
