@@ -3,7 +3,8 @@ export function unlockedLevel(store){
     if(store.getItem('eidolon.prologue')!=='complete')return 0;
     if(store.getItem('eidolon.chapter1.complete')!=='true')return 1;
     if(store.getItem('eidolon.chapter2.complete')!=='true')return 2;
-    return 3;
+    if(store.getItem('eidolon.chapter3.complete')!=='true')return 3;
+    return 4;
   }catch{return 0}
 }
 export function clearCampaign(store){
@@ -33,11 +34,11 @@ export function installCampaignFlow(level){
     by('replay').hidden=true;
     const refresh=()=>{
       const l=allowed();menu.dataset.later=l>0?'true':'false';
-      resume.hidden=l===0;
+      resume.hidden=l===0||store?.getItem('eidolon.chapter4.complete')==='true';
       if(l>0&&!legacy.hidden)legacy.hidden=true;
       next.hidden=!(l>=1&&by('resultTag').textContent.includes('COMPLETE'));
     };
-    resume.addEventListener('click',()=>{const l=allowed();if(l>0)location.href='/chapter'+l+'.html';});
+    resume.addEventListener('click',()=>{const l=allowed();if(l>0&&store?.getItem('eidolon.chapter4.complete')!=='true')location.href='/chapter'+l+'.html';});
     next.addEventListener('click',()=>{if(allowed()>=1&&by('resultTag').textContent.includes('COMPLETE'))location.href='/chapter1.html';});
     document.addEventListener('click',e=>{
       if(!e.target.closest('[data-diff],#replay'))return;

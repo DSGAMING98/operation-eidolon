@@ -9,7 +9,7 @@
 A cinematic, narrative-driven, browser-native 3D first-person action thriller.
 
 [![Play now](https://img.shields.io/badge/PLAY_NOW-ENTER_VESPER_CITY-bb9a60?style=for-the-badge)](https://operationeidolon.vercel.app/)
-[![Release](https://img.shields.io/badge/RELEASE-v1.6.1-252d37?style=for-the-badge)](https://operationeidolon.vercel.app/)
+[![Release](https://img.shields.io/badge/RELEASE-v2.0.0-252d37?style=for-the-badge)](https://operationeidolon.vercel.app/)
 [![Three.js](https://img.shields.io/badge/THREE.JS-r174-111827?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/VITE-6.4.6-252d37?style=for-the-badge&logo=vite)](https://vite.dev/)
 
@@ -59,7 +59,8 @@ Launch the game directly in a WebGL-capable desktop browser. Choose your difficu
 - Distinct multi-phase boss encounters with readable attack warnings and vulnerability windows.
 - Driveable vehicles, moving street traffic, civilian evacuation and collision-backed interiors.
 - Voice-led narrative sequences, subtitles, radio dialogue and mission scoring.
-- Persistent checkpoints, difficulty selection, remappable controls and tactical minimap navigation.
+- Persistent checkpoints, linear campaign progression, difficulty selection, remappable controls and tactical minimap navigation.
+- A playable final chapter with escalating final-boss phases, memory reconstruction, an interactive final decision, epilogue and credits.
 - Adaptive rendering resolution and instanced geometry for browser performance.
 
 ## 04 / THE DOMINO PROTOCOL
@@ -152,7 +153,7 @@ Check the in-game controls menu for chapter-specific actions and bindings.
 
 ## 07 / ENGINEERING AND VERIFICATION
 
-The v1.6 production build completed successfully, including all 17 configured regression test scripts. The checks cover checkpoint schemas, mission predicates, navigation, collision, vehicle movement, weapon handling, boss phases, the Domino consequence state and other gameplay rules.
+The v2.0 production build completed successfully, including all 18 configured regression test scripts. The checks cover checkpoint schemas, mission predicates, navigation, collision, vehicle movement, weapon handling, boss phases, the Domino consequence state and other gameplay rules.
 
 ```bash
 # Run after the preparation step
