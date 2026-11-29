@@ -29,9 +29,9 @@ At the third hospital circuit, press **T** to select the security connection, th
 | Power energizes the security network, which transmits an intrusion alarm. | Power returns locally, but the isolated security network cannot transmit the alarm. |
 | The alarm dispatches armed reinforcements and activates the ward lockdown. | The patrol is not dispatched; automated ward access remains offline. |
 | The player defends the generator and clears the response before the physical ward gates unlock. | The player stabilizes local power (8-second interaction) and manually overrides the ward lock (6-second interaction). |
-| The subsequent escort has its standard hostile roster. | The later escort roster is reduced by three authored spawn positions before difficulty scaling. |
+| The subsequent escort has its standard hostile roster. Medical equipment restores the survivor to 100% health and a 3.8-unit/s walking pace; emergency supplies are available. | The later escort roster is reduced by three authored spawn positions before difficulty scaling, but the survivor starts at 65% health and walks at 2.65 units/s without medical support. |
 
-The electrical, security, AI, collision/access and mission systems read the same persistent consequence state. Both routes have distinct completion predicates. The ward gates are rendered meshes with matching collision and raycast proxies. The branch is serialized in the Chapter I checkpoint and survives restart. Existing checkpoints created before this mechanic default to the connected route if power restoration has already occurred.
+The electrical, security, medical/escort, AI, collision/access and mission systems read the same persistent consequence state. Both routes have distinct completion predicates. The ward gates are rendered meshes with matching collision and raycast proxies. The branch is serialized in the Chapter I checkpoint and survives restart. Existing checkpoints created before this mechanic default to the connected route if power restoration has already occurred.
 
 ```mermaid
 flowchart TD
@@ -46,7 +46,7 @@ flowchart TD
     I --> J[Reduced escort threats]
 ```
 
-**Implementation:** [Consequence reducer](reference/cascade.mjs) and [branch tests](reference/cascade-checks.mjs). Run `node reference/cascade-checks.mjs`. The deployment build includes passing automated reducer, mission predicate and persistence tests. These checks do not constitute an uninterrupted interactive campaign playthrough.
+**Implementation:** [Consequence reducer](reference/cascade.mjs) and [branch tests](reference/cascade-checks.mjs). Run `node reference/cascade-checks.mjs`. The deployment build includes passing automated reducer, mission predicate and persistence tests. Live browser checks passed circuit selection, both branch checkpoint loads, the isolated generator interaction and the manual-access checkpoint. Zero JavaScript errors were observed in those checks. These tests do not constitute an uninterrupted interactive campaign playthrough.
 
 Mechanism code and documentation were added after the 3 PM reveal; the existing game is an earlier prototype, as described below. This repository remains a reference snapshot rather than the complete runtime distribution.
 
