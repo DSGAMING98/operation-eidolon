@@ -16,3 +16,5 @@ Other recorded media and build-time assets retain their respective source terms.
 Chapter I and finale score reuse: Goliath and Within Our Nature by Scott Buckley (CC BY 4.0); see https://www.scottbuckley.com.au/library/. Finale dialogue uses browser speech synthesis when available.
 
 Chapter IV v2.1: Eight original scripted dialogue recordings generated through ElevenLabs; existing recorded weapon sample bank is reused. Generated voices are newly cast for this update. See the applicable service terms.
+
+Chapter IV v2.1.1: revised finale with two new ElevenLabs recordings of the wife and protagonist; previous hospital and memorial dialogue removed from the playable ending.

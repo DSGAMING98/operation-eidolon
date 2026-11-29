@@ -9,7 +9,7 @@
 A cinematic, narrative-driven, browser-native 3D first-person action thriller.
 
 [![Play now](https://img.shields.io/badge/PLAY_NOW-ENTER_VESPER_CITY-bb9a60?style=for-the-badge)](https://operationeidolon.vercel.app/)
-[![Release](https://img.shields.io/badge/RELEASE-v2.1.0-252d37?style=for-the-badge)](https://operationeidolon.vercel.app/)
+[![Release](https://img.shields.io/badge/RELEASE-v2.1.1-252d37?style=for-the-badge)](https://operationeidolon.vercel.app/)
 [![Three.js](https://img.shields.io/badge/THREE.JS-r174-111827?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/VITE-6.4.6-252d37?style=for-the-badge&logo=vite)](https://vite.dev/)
 
@@ -60,7 +60,7 @@ Launch the game directly in a WebGL-capable desktop browser. Choose your difficu
 - Driveable vehicles, moving street traffic, civilian evacuation and collision-backed interiors.
 - Voice-led narrative sequences, subtitles, radio dialogue and mission scoring.
 - Persistent checkpoints, linear campaign progression, difficulty selection, remappable controls and tactical minimap navigation.
-- An extended playable final chapter with 19 stages, recorded ElevenLabs cinematics, multi-wave combat, archive battle, three final-boss forms, an escape sequence, interactive decision, hospital reunion, memorial and credits.
+- An extended playable final chapter with 19 stages, recorded ElevenLabs cinematics, multi-wave combat, archive battle, three final-boss forms, an escape sequence, interactive decision, cinematic epilogue and credits.
 - Adaptive rendering resolution and instanced geometry for browser performance.
 
 ## 04 / THE DOMINO PROTOCOL

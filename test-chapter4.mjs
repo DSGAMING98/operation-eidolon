@@ -4,3 +4,5 @@ assert.equal(STAGES.length,19);assert(BOSS.every(b=>b.hp>1020));assert.equal(bos
 
 import {checkpointStage} from './src/chapter4-rules.js';
 assert.equal(STAGES[checkpointStage({version:1,stage:5,diff:'normal'})],'hollow');assert(!canAdvance(STAGES.indexOf('transit'),{reached:true,enemies:1}));assert(canAdvance(STAGES.indexOf('transit'),{reached:true,enemies:0}));console.log('PASS extended finale checkpoint migration and combat gates');
+
+assert.deepEqual(STAGES.slice(-3),['home','lastGlance','credits']);assert.equal(STAGES[checkpointStage({version:1,stage:16,stageName:'hospital',diff:'normal'})],'home');assert.equal(STAGES[checkpointStage({version:1,stage:17,stageName:'memorial',diff:'normal'})],'home');assert(canAdvance(STAGES.indexOf('lastGlance'),{cutscene:true}));console.log('PASS final bedroom sequence and legacy epilogue checkpoint migration');
