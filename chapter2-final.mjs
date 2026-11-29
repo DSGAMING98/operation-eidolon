@@ -1,0 +1,1 @@
+import{readFile,writeFile}from'node:fs/promises';await import('./chapter2-acceptance.mjs');let s=await readFile('src/chapter2.js','utf8');s=s.replace('import{ACTS,TOTAL,VOICE,CONTEXT,STARTS,validSave}','import{ACTS,VOICE,CONTEXT,STARTS,validSave}');await writeFile('src/chapter2.js',s);console.log('CH2 entry namespace normalized');

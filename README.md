@@ -1,57 +1,186 @@
+<div align="center">
+
+<img src="docs/eidolon-banner.svg" alt="OPERATION: EIDOLON — A psychological military thriller" width="100%"/>
+
 # OPERATION: EIDOLON
 
-A browser-based, narrative-driven 3D first-person game.
+**THE SIGNAL WAS NEVER MEANT TO REACH YOU.**
 
-## Engineering notes
+A cinematic, narrative-driven, browser-native 3D first-person action thriller.
 
-This repository contains a technical documentation and reference-code snapshot of the project. It is not a complete playable source distribution or a statement of the project's completion percentage.
+[![Play now](https://img.shields.io/badge/PLAY_NOW-ENTER_VESPER_CITY-bb9a60?style=for-the-badge)](https://operationeidolon.vercel.app/)
+[![Release](https://img.shields.io/badge/RELEASE-v1.6.0-252d37?style=for-the-badge)](https://operationeidolon.vercel.app/)
+[![Three.js](https://img.shields.io/badge/THREE.JS-r174-111827?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
+[![Vite](https://img.shields.io/badge/VITE-6.4.6-252d37?style=for-the-badge&logo=vite)](https://vite.dev/)
 
-- [System architecture](docs/architecture.md)
-- [Algorithms](docs/algorithms.md)
-- [Mathematical model](docs/mathematics.md)
-- [Verification notes](docs/verification.md)
-- [Reference implementation](reference/README.md)
+**No installation to play. No engine download. Just your browser.**
 
-## Stack
+</div>
 
-JavaScript, Three.js, WebGL, Web Audio, Vite and browser-local checkpoint storage.
+---
 
-## Special mechanism: Path A — The Domino Protocol
+## 01 / THE BRIEFING
 
-**The Cascade System** integrates the challenge revealed at 3 PM IST on 29 November 2026 into Chapter I's hospital power restoration.
+**Vesper City. 2031.** A lost transmission draws Raven-1 into a city torn apart by an occupation, missing civilians and a classified experiment. The deeper he goes, the less certain he becomes about the orders he has been following.
 
-**Play:** https://operationeidolon.vercel.app/chapter1.html
+EIDOLON combines tactical gunplay, cinematic storytelling, environmental exploration and a persistent mission-consequence system in a real-time WebGL world.
 
-At the third hospital circuit, press **T** to select the security connection, then hold the interaction key (**E** by default) to restore power. The same restoration action reads the existing circuit configuration.
+> *Every order has a consequence. Every signal has a source.*
 
-| Connected security | Isolated security |
-|---|---|
-| Power energizes the security network, which transmits an intrusion alarm. | Power returns locally, but the isolated security network cannot transmit the alarm. |
-| The alarm dispatches armed reinforcements and activates the ward lockdown. | The patrol is not dispatched; automated ward access remains offline. |
-| The player defends the generator and clears the response before the physical ward gates unlock. | The player stabilizes local power (8-second interaction) and manually overrides the ward lock (6-second interaction). |
-| The subsequent escort has its standard hostile roster. Medical equipment restores the survivor to 100% health and a 3.8-unit/s walking pace; emergency supplies are available. | The later escort roster is reduced by three authored spawn positions before difficulty scaling, but the survivor starts at 65% health and walks at 2.65 units/s without medical support. |
+## 02 / ENTER THE CAMPAIGN
 
-The electrical, security, medical/escort, AI, collision/access and mission systems read the same persistent consequence state. Both routes have distinct completion predicates. The ward gates are rendered meshes with matching collision and raycast proxies. The branch is serialized in the Chapter I checkpoint and survives restart. Existing checkpoints created before this mechanic default to the connected route if power restoration has already occurred.
+| Operation | Experience | Launch |
+| :-- | :-- | :-- |
+| **PROLOGUE** | Insertion, Sector 7, tactical combat and the first transmission | [Deploy](https://operationeidolon.vercel.app/) |
+| **CHAPTER I** | Urban evacuation, hospital power crisis, rescue and extraction | [Deploy](https://operationeidolon.vercel.app/chapter1.html) |
+| **CHAPTER II** | The occupied district, civilian encounters and the expanding conspiracy | [Deploy](https://operationeidolon.vercel.app/chapter2.html) |
+| **CHAPTER III** | Research facilities, escalating boss encounters and the truth behind EIDOLON | [Deploy](https://operationeidolon.vercel.app/chapter3.html) |
+
+## 03 / THE EXPERIENCE
+
+- Real-time 3D environments with dynamic lighting, weather and environmental effects.
+- First-person gunplay with weapon-specific optics, recoil, reloads, ammunition pickups and melee.
+- Tactical enemy awareness, pathfinding, squad alerts and obstacle-aware movement.
+- Distinct multi-phase boss encounters with readable attack warnings and vulnerability windows.
+- Driveable vehicles, moving street traffic, civilian evacuation and collision-backed interiors.
+- Voice-led narrative sequences, subtitles, radio dialogue and mission scoring.
+- Persistent checkpoints, difficulty selection, remappable controls and tactical minimap navigation.
+- Adaptive rendering resolution and instanced geometry for browser performance.
+
+## 04 / THE DOMINO PROTOCOL
+
+The Cascade System turns a single electrical decision into a persistent chain of consequences. At the hospital's third power circuit, the player chooses whether to connect or isolate the security network.
+
+| Connected | Isolated |
+| :-- | :-- |
+| Security alarm dispatched | Alarm transmission prevented |
+| Reinforcement and lockdown response | Local stabilization and manual override |
+| Full medical support | Reduced survivor health and movement speed |
+| Standard escort threats | Reduced escort threat roster |
 
 ```mermaid
 flowchart TD
-    A[Restore hospital power] --> B{Security circuit connected?}
-    B -->|Yes| C[Alarm transmitted]
-    C --> D[Patrol dispatched]
-    D --> E[Ward locked until defense complete]
-    E --> F[Standard escort threats]
-    B -->|No| G[Alarm blocked]
-    G --> H[Local power stabilization]
-    H --> I[Manual ward override]
-    I --> J[Reduced escort threats]
+    P[Restore hospital power] --> Q{Security circuit connected?}
+    Q -->|Yes| A[Alarm transmitted]
+    A --> B[Reinforcements and ward lockdown]
+    B --> C[Defense and medical support]
+    Q -->|No| D[Alarm blocked]
+    D --> E[Stabilize power and manually unlock ward]
+    E --> F[Reduced escort threats and medical support]
+    C --> G[Persistent mission consequences]
+    F --> G
 ```
 
-**Implementation:** [Consequence reducer](reference/cascade.mjs) and [branch tests](reference/cascade-checks.mjs). Run `node reference/cascade-checks.mjs`. The deployment build includes passing automated reducer, mission predicate and persistence tests. Live browser checks passed circuit selection, both branch checkpoint loads, the isolated generator interaction and the manual-access checkpoint. Zero JavaScript errors were observed in those checks. These tests do not constitute an uninterrupted interactive campaign playthrough.
+The shared consequence state is consumed by mission progression, security, physical access, medical support and checkpoint persistence. See [the implementation](src/cascade.js), [branch tests](test-cascade.mjs) and [engineering notes](docs/architecture.md).
 
-Mechanism code and documentation were added after the 3 PM reveal; the existing game is an earlier prototype, as described below. This repository remains a reference snapshot rather than the complete runtime distribution.
+## 05 / UNDER THE HOOD
 
-## Development provenance
+| Layer | Technology |
+| :-- | :-- |
+| Renderer | Three.js r174 / WebGL |
+| Runtime | JavaScript ES modules |
+| Audio | Web Audio API and authored media |
+| Navigation | Bounded A*, obstacle checks and route polylines |
+| Physics | Swept collision, collision proxies and raycast queries |
+| Persistence | Browser-local checkpoint storage |
+| Build | Node.js, Vite 6.4.6 |
+| Hosting | Vercel |
 
-The project builds on an earlier prototype. Development and testing continue during the event. AI-assisted development and third-party assets are used; the final submission should identify their provenance and distinguish pre-event work from event-period changes in accordance with the organizers' rules.
+```mermaid
+flowchart LR
+    I[Keyboard / mouse / controller] --> G[Game loop]
+    G --> M[Mission director]
+    G --> C[Combat and collision]
+    G --> N[Navigation and AI]
+    M --> P[Persistent consequences]
+    P --> S[Local checkpoints]
+    C --> R[Three.js renderer]
+    N --> R
+    M --> A[Audio and cinematics]
+```
 
-This documentation snapshot does not include story details, media binaries or the full runtime. Commit timestamps reflect when these files are actually added.
+## 06 / RUN THE SOURCE
+
+Requirements: Node.js 22+ (recommended), npm, an internet connection for dependency and media preparation, and a WebGL-capable desktop browser.
+
+```bash
+git clone https://github.com/DSGAMING98/operation-eidolon.git
+cd operation-eidolon
+npm install
+npm run build
+npm run preview
+```
+
+Open the URL printed by Vite. For development after the preparation/build step, use `npm run dev`.
+
+The repository preserves the production build inputs, including the ordered preparation scripts. The build generates the final chapter modules, stages required media, runs the regression suite and creates `dist/`. Use a fresh checkout before rerunning the preparation pipeline, because it transforms source files in place. Some media is fetched from its configured sources at build time; the live deployment is the quickest way to play.
+
+### Controls
+
+| Input | Action |
+| :-- | :-- |
+| W / A / S / D | Move / steer |
+| Mouse | Look |
+| Left mouse | Fire |
+| Right mouse | Aim |
+| R | Reload |
+| E | Interact |
+| Shift | Sprint |
+| Space | Jump |
+| H | Bandage |
+| Q | Take cover |
+| T | Circuit selection where available |
+| M | Mission briefing in campaign chapters |
+| Esc | Pause / release pointer |
+
+Check the in-game controls menu for chapter-specific actions and bindings.
+
+## 07 / ENGINEERING AND VERIFICATION
+
+The v1.6 production build completed successfully, including all 16 configured regression test scripts. The checks cover checkpoint schemas, mission predicates, navigation, collision, vehicle movement, weapon handling, boss phases, the Domino consequence state and other gameplay rules.
+
+```bash
+# Run after the preparation step
+npm test
+```
+
+| Document | Contents |
+| :-- | :-- |
+| [Architecture](docs/architecture.md) | Game systems and data flow |
+| [Algorithms](docs/algorithms.md) | Navigation, collision and combat |
+| [Mathematics](docs/mathematics.md) | Underlying models |
+| [Verification](docs/verification.md) | Test evidence and scope |
+| [Reference implementation](reference/README.md) | Isolated engineering examples |
+
+The release is deployed and its four playable entry pages have been verified to return HTTP 200. Automated rule checks are not a substitute for an uninterrupted interactive playthrough.
+
+## 08 / SOURCE MAP
+
+```text
+operation-eidolon/
+├── index.html                 # Prologue entry
+├── chapter1.html              # Campaign entry template
+├── src/                       # Game runtime and shared systems
+├── *-build.mjs                # Ordered production preparation
+├── test*.mjs                  # Regression suite
+├── docs/                      # Engineering documentation
+├── reference/                 # Isolated algorithm examples
+├── package.json                # Dependencies and commands
+└── vite.config.js              # Build configuration
+```
+
+## 09 / CREDITS & PROVENANCE
+
+Developed by the EIDOLON project team. Repository maintained by [DSGAMING98](https://github.com/DSGAMING98).
+
+Built with Three.js, Vite, AI-assisted development and third-party media. This project incorporates an earlier prototype; event-period engineering changes and prior work should be identified according to the event's submission rules. Third-party assets remain subject to their respective rights and terms. No blanket license for third-party media is implied.
+
+---
+
+<div align="center">
+
+**END OF TRANSMISSION.**
+
+[**ENTER VESPER CITY →**](https://operationeidolon.vercel.app/)
+
+</div>

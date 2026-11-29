@@ -1,0 +1,1 @@
+import {readFile,writeFile} from 'node:fs/promises';let s=await readFile('prepare.mjs','utf8');s=s.replace(/cr\("count:3","count:4"\);cr\("count:4}}","count:6}}"\);cr\("count:4},hard","count:5},hard"\);cr\("count:5}}","count:6}}"\);/,"c=c.replace(/count:(\\d+)/g,(_,n)=>'count:'+Math.min(6,Number(n)+1));");await writeFile('prepare.mjs',s);await import('./prepare.mjs');

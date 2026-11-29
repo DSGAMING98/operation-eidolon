@@ -1,0 +1,54 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+let f='src/main.js',s=await readFile(f,'utf8'),c=await readFile('src/core.js','utf8'),h=await readFile('index.html','utf8'),css=await readFile('src/style.css','utf8');
+function r(a,b){if(!s.includes(a))throw Error('missing main anchor '+a);s=s.replace(a,b)}
+function cr(a,b){if(!c.includes(a))throw Error('missing core anchor '+a);c=c.replace(a,b)}
+cr('VERSION=3','VERSION=4');
+cr("x:-3,z:60","x:-11,z:55");cr("x:4,z:0","x:11,z:0");cr("x:-4,z:-26","x:-11,z:-24");cr("x:4,z:-51","x:11,z:-52");cr("count:3","count:4");cr("count:4}}","count:6}}");cr("count:4},hard","count:5},hard");cr("count:5}}","count:6}}");
+cr("Array.isArray(s.drops)","Number.isInteger(s.bandages)&&s.bandages>=0&&s.bandages<=5&&Array.isArray(s.drops)");
+let tests=await readFile('test.mjs','utf8');tests=tests.replace("drops:[{kind:'smg'","bandages:3,drops:[{kind:'smg'");
+r("for(let i=0;i<10;i++){let z=48-i*14,x=i%2?12:-12;", "for(let i=0;i<10;i++){let z=48-i*14,x=i%2?16:-16;if(z> -68)continue;");
+r("vehicle(10,65);vehicle(-10,-76);","vehicle(14,69);vehicle(-10,-76);");
+r("const stations={};",`// Four enterable structures, each with staggered door openings, roof and interior furnishings.
+function room(cx,cz,label,entry){let w=10,d=14,x0=cx-w/2,x1=cx+w/2,z0=cz-d/2,z1=cz+d/2;let floor=box([cx,.035,cz],[w,.08,d],concrete);box([cx,4.15,cz],[w+.4,.3,d+.4],steel);solid(cx,z0,w,.28,4,steel);solid(cx,z1,w,.28,4,steel);let inner=entry==='left'?x0:x1,outer=entry==='left'?x1:x0;solid(outer,cz,.28,d,4,steel);for(let z of [cz-5,cz+5])solid(inner,z,.28,4,4,steel);box([inner,3.5,cz],[.3,1,6],steel);let door=box([inner,1.45,cz-2.8],[.16,2.9,.18],yellow);box([inner,1.45,cz+2.8],[.16,2.9,.18],yellow);box([cx,3.78,cz],[2.8,.12,.35],white);lamp([cx,3.5,cz],0xc8e2ee,110,12);for(let i=0;i<2;i++){solid(cx+(entry==='left'?2.8:-2.8),cz-4+i*8,1.1,1.7,1.2,black);box([cx+(entry==='left'?2.8:-2.8),.68,cz-4+i*8],[1.15,.08,1.75],steel)}box([cx,1.7,z0+.16],[3,.14,.08],white);sign(label,'AUTHORIZED PERSONNEL',[cx,3.1,z1+.16],5,1.25);return {cx,cz}}
+room(-11,55,'FIELD OFFICE','right');room(11,0,'POWER HOUSE','left');room(-11,-24,'SIGNAL CONTROL','right');room(11,-52,'RECORDS OFFICE','left');
+const stations={};`);
+r("let w=new T.Group();body.add(w);", "let w=new T.Group();body.add(w);");
+r("walk:0,side:rnd()>.5?1:-1", "walk:0,side:rnd()>.5?1:-1,alert:0,lastSeen:null,strafe:0,hitReact:0");
+r("let positions=wave===1?[[-4,34],[4,29],[0,18],[-8,14],[8,10]]", "let positions=wave===1?[[-4,34],[4,29],[0,18],[-8,14],[8,10],[3,43]]");
+r("[[-5,-13],[5,-19],[0,-24],[8,-25],[-8,-29]]","[[-5,-13],[5,-19],[0,-24],[8,-25],[-8,-35],[2,12]]");
+r("[[-5,-66],[5,-71],[0,-77],[9,-72],[-9,-78]]","[[-5,-66],[5,-71],[0,-77],[9,-72],[-9,-78],[-4,-42]]");
+r("const rainN=1400","const rainN=1400");
+r("let state='menu'","let bandages=3,healing=0,healStart=0,healVoice=false;const wrapRig=new T.Group();cam.add(wrapRig);wrapRig.visible=false;const gauze=m(0xd8d3bf,{roughness:.94,map:tex('#d3cdbb')});const armRig=new T.Group();wrapRig.add(armRig);armRig.position.set(-.19,-.26,-.55);let fore=tube([0,0,0],.077,.46,cloth,armRig);fore.rotation.x=Math.PI/2;ball([0,0,-.25],[.082,.066,.11],rubber,armRig);const wraps=[];for(let j=0;j<7;j++){let ring=tube([0,0,-.14+j*.038],.084,.045,gauze,armRig);ring.rotation.x=Math.PI/2;wraps.push(ring)}const handRig=new T.Group();wrapRig.add(handRig);ball([0,0,0],[.085,.068,.1],rubber,handRig);beam([0,0,.055],[.19,-.17,.32],.07,cloth,handRig);let roll=tube([-.04,0,-.035],.059,.11,gauze,handRig);roll.rotation.z=Math.PI/2;let strip=box([0,0,0],[.045,.015,.28],gauze,wrapRig);let state='menu'");
+r("SAVE='eidolon.prologue.v3'","SAVE='eidolon.prologue.v4layout'");
+r("drops:drops.map(d=>","bandages,drops:drops.map(d=>");
+r("['command','raven','woman','raven-mission','command-mission']","['command','raven','woman','raven-mission','command-mission','contact','hurt','records','radio']");
+r("if(n===1)rv('Shit. Contact.',6.10,7.65);","if(n===1)say('contact',\"Shit! Where'd they come from?!\");");
+r("if(n===7)rv('What the hell? This log has my name on it.',13.67,16.28);","if(n===7)say('records',\"Wait. No... that's my name. What the fuck is this?\");");
+r("if(n===3)cmd('Check the service yard first. The relay needs power.',2.10,5.78);","if(n===3)say('radio',\"Raven, get inside. You're breaking up. Raven?\");");
+r("stage=n;hold=0;defend=0;spawnExtra=false;", "stage=n;hold=0;defend=0;spawnExtra=false;if(n===2&&drops.length===0)dropWeapon('smg',0,Math.max(-93,Math.min(74,cam.position.z-2)));");
+r("gate.position.y=open?6.3:2;","gate.userData.targetY=open?6.3:2;if(!open)gate.position.y=2;");
+r("hp=cfg.hp;elapsed=cin=subclock=subend=0;","hp=cfg.hp;bandages=diff==='story'?5:3;healing=0;healVoice=false;wrapRig.visible=false;elapsed=cin=subclock=subend=0;");
+r("hp=s.hp;elapsed=s.elapsed;","hp=s.hp;bandages=s.bandages;elapsed=s.elapsed;");
+r("gun.visible=s==='ground';","gun.visible=s==='ground';wrapRig.visible=false;");
+r("if(e.code==='KeyR'&&!e.repeat)startReload();","if(e.code==='KeyR'&&!e.repeat&&!healing)startReload();if(e.code==='KeyH'&&!e.repeat&&bandages>0&&hp<cfg.hp-5&&!healing){healing=3.6;healStart=elapsed;reloadTime=0;trigger=aim=false;say('hurt','Fuck... give me a second.');}");
+r("if(k&&!e.repeat)selectWeapon(k)","if(k&&!e.repeat&&!healing)selectWeapon(k)");
+r("if(e.button===0)trigger=true;if(e.button===2)aim=true","if(e.button===0&&!healing)trigger=true;if(e.button===2&&!healing)aim=true");
+r("e.hp-=w.damage*(h.point.y>1.65?1.9:1);","e.hp-=w.damage*(h.point.y>1.65?1.9:1);e.alert=3;e.hitReact=.24;e.cool=Math.max(e.cool,.25);");
+r("let d=delta.length(),visible=d<48&&sight(p.clone().add(V(0,1.52,0)),cam.position);","let d=delta.length(),visible=d<48&&sight(p.clone().add(V(0,1.52,0)),cam.position);if(visible){e.lastSeen=cam.position.clone();e.alert=Math.min(3,e.alert+dt*4)}else e.alert=Math.max(0,e.alert-dt*.5);e.hitReact=Math.max(0,e.hitReact-dt);e.body.rotation.x=e.hitReact*.5;");
+r("if(d>10||!visible){v.copy(delta.normalize()).multiplyScalar(cfg.speed*dt);","if(d>12||!visible){let target=!visible&&e.lastSeen?e.lastSeen.clone().sub(p):delta.clone();target.y=0;v.copy(target.normalize()).multiplyScalar(cfg.speed*dt*(e.alert>1?1.3:1));");
+r("}else if(d<4.5){","}else if(d<4.5){");
+r("p.x=a.x;p.z=a.z}e.walk+=","p.x=a.x;p.z=a.z}else if(visible){e.strafe-=dt;if(e.strafe<=0){e.strafe=.8+rnd()*1.3;e.side*=-1}v.set(-delta.z,0,delta.x).normalize().multiplyScalar(cfg.speed*.8*dt*e.side);let a=move(p.x,p.z,v.x,v.z,obs);p.x=a.x;p.z=a.z}e.walk+=");
+r("if(visible&&d<31&&e.cool<=0)","if(visible&&d<35&&e.cool<=0&&e.alert>.35&&!e.hitReact)");
+r("hurt=.7;if(hp<=0)","hurt=.7;if(healing>0){healing=0;wrapRig.visible=false;gun.visible=true}if(hp<=0)");
+r("let v=V(dx,0,dz),moving=v.lengthSq()>0;","let v=V(dx,0,dz),moving=v.lengthSq()>0;if(healing){v.multiplyScalar(.4);sprint=false;}");
+r("dt*(crouch?2:aim?2.5:sprint?6.5:4.2)","dt*(healing?1.4:crouch?2:aim?2.5:sprint?6.5:4.2)");
+r("if(trigger&&!sprint&&!operating)shoot();","if(trigger&&!sprint&&!operating&&!healing)shoot();if(healing>0){healing=Math.max(0,healing-dt);let t=1-healing/3.6,a=t*Math.PI*10;gun.visible=false;wrapRig.visible=true;handRig.position.set(-.19+Math.cos(a)*.13,-.26+Math.sin(a)*.12,-.69+t*.23);handRig.rotation.z=a;strip.position.copy(handRig.position).lerp(armRig.position,.5);strip.rotation.z=a;for(let i=0;i<wraps.length;i++)wraps[i].visible=t>i/wraps.length;if(healing===0){bandages--;hp=Math.min(cfg.hp,hp+40);wrapRig.visible=false;gun.visible=true;sfx('interact')}}else{wrapRig.visible=false;gun.visible=true}$('bandage').textContent=healing?'WRAPPING '+Math.ceil(healing)+'s · HIT CANCELS':'H BANDAGE ×'+bandages;");
+r("if(can&&keys.has('KeyE'))","if(can&&keys.has('KeyE')&&!healing)");
+r("if(stage===3)hp=Math.min(cfg.hp,hp+25);if(stage===6)hp=Math.min(cfg.hp,hp+20);","if(stage===3||stage===6)bandages=Math.min(5,bandages+1);");
+r("R.render(scene,cam)}","gate.position.y=T.MathUtils.lerp(gate.position.y,gate.userData.targetY??2,Math.min(1,dt*2.3));R.render(scene,cam)}");
+h=h.replace('V0.3 · DEVELOPMENT BUILD','V0.3.1 · INTERIOR UPDATE').replace('<small id="stamina"></small>','<small id="stamina"></small><small id="bandage">H BANDAGE ×3</small>').replace('E Interact</div>','E Interact · H Heal</div>');
+css+='\n#bandage{color:#e2caa3!important}';
+await writeFile(f,s);await writeFile('src/core.js',c);await writeFile('index.html',h);await writeFile('src/style.css',css);await writeFile('test.mjs',tests);
+await mkdir('public/audio',{recursive:true});await mkdir('public/assets',{recursive:true});const base='https://operationeidolon.vercel.app/';const assets=Object.fromEntries(['audio/command.mp3','audio/raven.mp3','audio/woman.mp3','audio/raven-mission.mp3','audio/command-mission.mp3','assets/road.jpg','assets/road-normal.jpg','assets/concrete.jpg'].map(n=>[n,base+n]));
+Object.assign(assets,{"audio/contact.mp3":"https://elevenlabsusercontent.com/database/workspace/bf2c4fdadfef47f0bc58ea78d092f499/content_generation/06IFJiryfqWghsjLPiIe/ZuVPLEFjnTiRY1winyYb/content.mp3?Expires=1795892400&KeyName=assets-cdn-key-1&Signature=0bV-NUXmA2vKb9Vf4gwIms3Xyew=","audio/hurt.mp3":"https://elevenlabsusercontent.com/database/workspace/bf2c4fdadfef47f0bc58ea78d092f499/content_generation/NpuS1iAJYeC224gl7ZXi/vyGSsCUoNYFLGpMB83yN/content.mp3?Expires=1795892400&KeyName=assets-cdn-key-1&Signature=T3ClB7-xwc82oHFwUei1D7TXrIo=","audio/records.mp3":"https://elevenlabsusercontent.com/database/workspace/bf2c4fdadfef47f0bc58ea78d092f499/content_generation/DTs2PZ0AsF5RufvipGpl/5rWF8DXpxKtxyzAWscrz/content.mp3?Expires=1795892400&KeyName=assets-cdn-key-1&Signature=Dm0oKT37NzFsprdNcu7TvS19gKA=","audio/radio.mp3":"https://elevenlabsusercontent.com/database/workspace/bf2c4fdadfef47f0bc58ea78d092f499/content_generation/deu5xT1QhOrXtqxtCx5s/GTpgg3xK8I43EgxCwfvz/content.mp3?Expires=1795892400&KeyName=assets-cdn-key-1&Signature=CSt_wT5Z2NrRyArPWbB6P_-EoVM="});
+await Promise.all(Object.entries(assets).map(async ([n,u])=>{let r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error(n+' '+r.status);let b=Buffer.from(await r.arrayBuffer());if(b.length<1000||!(n.endsWith('.mp3')?(b.subarray(0,3).toString()==='ID3'||b[0]===255):b[0]===255&&b[1]===216))throw Error('invalid '+n);await writeFile('public/'+n,b);console.log('ASSET OK',n,b.length)}));console.log('INTERIOR PATCH APPLIED');

@@ -1,0 +1,1 @@
+import{readFile,writeFile}from'node:fs/promises';let b=await readFile('chapter2-build.mjs','utf8');b=b.replace('56mJetsIRncGEFiljVqiV5mAxyA="','56Vs1YN3QkHBL3KC2Yzh/content.mp3?Expires=1795964400&KeyName=assets-cdn-key-1&Signature=56mJetsIRncGEFiljVqiV5mAxyA="');await writeFile('chapter2-build.mjs',b);await import('./chapter2-build.mjs');

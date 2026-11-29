@@ -1,0 +1,1 @@
+import{readFile,writeFile}from'node:fs/promises';await import('./night-watch-build.mjs');let s=await readFile('src/night-life.js','utf8');s=s.replace('else c.g.scale.y=1}}\n}\nreturn','else c.g.scale.y=1}}\nreturn');await writeFile('src/night-life.js',s);console.log('NIGHT ACTOR SYNTAX CORRECTED');
