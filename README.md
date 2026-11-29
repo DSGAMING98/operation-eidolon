@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/eidolon-banner.svg" alt="OPERATION: EIDOLON — A psychological military thriller" width="100%"/>
+<img src="public/branding/eidolon.svg" alt="OPERATION: EIDOLON — A psychological military thriller" width="100%"/>
 
 # OPERATION: EIDOLON
 
@@ -9,7 +9,7 @@
 A cinematic, narrative-driven, browser-native 3D first-person action thriller.
 
 [![Play now](https://img.shields.io/badge/PLAY_NOW-ENTER_VESPER_CITY-bb9a60?style=for-the-badge)](https://operationeidolon.vercel.app/)
-[![Release](https://img.shields.io/badge/RELEASE-v2.1.1-252d37?style=for-the-badge)](https://operationeidolon.vercel.app/)
+[![Release](https://img.shields.io/badge/RELEASE-v2.1.2-252d37?style=for-the-badge)](https://operationeidolon.vercel.app/)
 [![Three.js](https://img.shields.io/badge/THREE.JS-r174-111827?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
 [![Vite](https://img.shields.io/badge/VITE-6.4.6-252d37?style=for-the-badge&logo=vite)](https://vite.dev/)
 
