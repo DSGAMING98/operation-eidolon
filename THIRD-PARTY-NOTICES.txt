@@ -18,3 +18,5 @@ Chapter I and finale score reuse: Goliath and Within Our Nature by Scott Buckley
 Chapter IV v2.1: Eight original scripted dialogue recordings generated through ElevenLabs; existing recorded weapon sample bank is reused. Generated voices are newly cast for this update. See the applicable service terms.
 
 Chapter IV v2.1.1: revised finale with two new ElevenLabs recordings of the wife and protagonist; previous hospital and memorial dialogue removed from the playable ending.
+
+Final release: seven expressive ElevenLabs v3 dialogue takes replace the previous Chapter IV recordings. Remembrance is an original procedural instrumental composed in the project build; existing licensed combat score and weapon recordings retained.
